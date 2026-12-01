@@ -1,6 +1,6 @@
 ---
 name: "i-have-ocpd"
-description: "Make every work decision deliberate: ask, research options, run a multi-agent arena of inner voices, gate it against overthinking, then present the decision with its reason. Use automatically in planning, building, design, code and reviews."
+description: "Make every work decision deliberate: ask, research options, run a multi-agent arena of inner voices, gate it against overthinking, then present the decision with its reason. Use automatically in planning, architecture, building, design, code, documents and reviews."
 ---
 
 # I Have OCPD: every decision thought through, every choice with a reason
@@ -12,6 +12,7 @@ The risk this skill guards against is the OCPD trap itself: endless deliberation
 ## When it applies
 
 - **Active automatically in work:** planning, architecture, building, design, code, documents, reviews.
+- **Reviews:** a review is a judgment, not a choice between alternatives, so the review itself does not go to the arena. Only the decisions that come up inside it do (for example: which fix to apply, which of two approaches to keep).
 - **Not active:** casual chat and learning sessions.
 - **A decision** = any choice between real alternatives that changes the work: a tool, a structure, an approach, a scope, a trade-off. Wording a sentence or naming a variable is not a decision unless the user makes it one.
 
@@ -38,7 +39,7 @@ Subagents start with no context. They know only what the brief gives them. So th
 
 ## The flow
 
-1. **Ask.** Clarify with simple, precise multiple-choice questions (3 to 4 per batch, clickable when a question tool exists). At most 2 batches per decision. Any question still open after that becomes a labeled assumption in the brief, not a third batch.
+1. **Ask.** Clarify with simple, precise multiple-choice questions (up to 4 per batch, clickable when a question tool exists). Ask only questions whose answer would change the outcome; zero questions is fine. At most 2 batches per decision. Any question still open after that becomes a labeled assumption in the brief, not a third batch.
 2. **Research.** Find the real options: search, read docs, check the project files. Never invent an option or a fact; mark unknowns as "unspecified".
 3. **Frame.** Write the decision brief (template below): the question, 2 to 4 options, facts, assumptions, constraints, success criteria, and the context the voices need. One option must be the simplest one that meets the success criteria; when doing nothing or deferring is a real option, include it.
 4. **Arena.** Run the voices on the brief (below), at the depth the tier allows.
@@ -69,7 +70,8 @@ For a heavy decision, every voice is a separate subagent, launched with the agen
 
 ### Rounds
 
-1. **Round 1, in parallel:** the six sonnet voices each receive the brief independently and do not see each other.
+1. **Round 1, in parallel:** the six sonnet voices each receive the brief independently and do not see each other. Launch all six together and wait for all six results before going on.
+   - **If a voice fails** (error, timeout, or output outside the format): rerun it once. If it fails again, continue without it and name the missing voice in the report. If fewer than 5 voices answered, say so and run the missing voices as a simulated arena, labeled as such.
    - **If the Gap-Finder adds an option** that would change the outcome: add it to the brief, then send **only the new option** to the other five voices for a short judgment on it. The Decider never receives an option that the voices have not judged. At most one such addition per decision.
    - **If the Gap-Finder raises an unanswered question** that would change the outcome: ask the user (within the 2-batch limit), or record it as a labeled assumption.
 2. **Round 2, optional, in parallel:** run it only when **no option is recommended by at least 4 of the 6 voices**, or when a voice with high confidence names a failure that would rule out the leading option. Each voice sees the others' positions and gives one rebuttal. At most one rebuttal round.
@@ -98,7 +100,9 @@ Each subagent gets:
 
 The Decider adds: the chosen option, the reason, each rejected option with why it lost, and the strongest objection still standing.
 
-The Sage adds: the verdict (approve / send back / stop excess) and a one-line justification.
+The Sage adds: the weakest point in the Decider's report (named before the verdict, even when approving), the verdict (approve / send back / stop excess), and a one-line justification.
+
+**Independence note:** the Sage and the Decider run on the same model family, so the Sage is a separate pass, not a fully independent judge: it can share the Decider's blind spots. Naming the weakest point first is the counter to its pull toward approving. Never present the Sage's approval as an external validation.
 
 ### No subagent tool available
 
