@@ -1,0 +1,54 @@
+# i-have-ocpd
+
+**English** · [العربية](README.ar.md)
+
+A Claude skill that makes every work decision deliberate. No choice is made by default, habit, or first idea. Each decision is examined by a panel of inner voices, has a stated reason, and the losing options are listed with why they lost.
+
+## How it works
+
+1. **Ask:** short multiple-choice questions until nothing open would change the outcome.
+2. **Research:** find the real options. Nothing invented; unknowns are marked "unspecified".
+3. **Frame:** a decision brief with the question, 2 to 4 options, facts, assumptions, constraints, and success criteria.
+4. **Arena:** independent subagents judge the brief.
+5. **Decide:** the Decider picks one option.
+6. **Gate:** the Sage approves the decision, sends it back with a specific gap, or stops over-analysis.
+7. **Present:** you see the decision, its reason, the rejected options, the strongest standing objection, and the Sage's verdict.
+
+## The voices
+
+| Voice | Model | Job |
+|---|---|---|
+| Perfectionist | sonnet | Pushes for the highest-quality option |
+| Skeptic | sonnet | Attacks every option: failure modes, edge cases, wrong assumptions |
+| Rule-Keeper | sonnet | Consistency with standards and earlier decisions |
+| Architect | sonnet | Structure, coupling, maintainability, scale |
+| Resource-Guard | sonnet | Cost, time, effort: is it worth it? |
+| Gap-Finder | sonnet | What is missing: options, requirements, questions, facts |
+| Decider | opus | Chooses, gives the reason, names the standing objection |
+| Sage | opus | Final gate. Can stop deliberation that adds nothing |
+
+The Sage exists because of the OCPD trap itself: endless deliberation that never ships.
+
+## Install
+
+**Claude Code:** copy the skill folder into your skills directory.
+
+```bash
+git clone https://github.com/ali4o/i-have-ocpd
+cp -R i-have-ocpd/skills/i-have-ocpd ~/.claude/skills/        # all projects
+# or
+cp -R i-have-ocpd/skills/i-have-ocpd .claude/skills/          # this project only
+```
+
+**Claude apps (web, desktop):** zip the `skills/i-have-ocpd` folder and upload it as a custom skill.
+
+The skill turns on by itself during planning, building, design, code, and reviews. It stays off in casual chat and learning sessions.
+
+## Before you use it
+
+- **Cost:** every decision launches 8 subagents (6 Sonnet, 2 Opus). That is slow and uses a lot of tokens on tasks with many decisions.
+- **Needs a subagent tool:** without one, the skill runs a simulated arena inside a single model and says so. The voices are less independent that way.
+
+## License
+
+[MIT](LICENSE)
