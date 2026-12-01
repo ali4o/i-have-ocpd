@@ -21,7 +21,7 @@ The cost of deliberation must match the weight of the decision. Before anything 
 
 | Tier | When | What runs |
 |---|---|---|
-| **Light** | Easy to undo **and** small effect (a local choice inside one file or step). | No arena. Decide inline and record one line: choice, reason, main rejected option. |
+| **Light** | Easy to undo **and** small effect (a local choice inside one file or step). | No questions, no arena: skip the flow below. Decide inline and record one line: choice, reason, main rejected option. |
 | **Medium** | Undoing it costs real rework, **or** its effect reaches several parts of the work. | Simulated arena: run the voices in sequence in your own reasoning, labeled "simulated arena". Decider and Sage steps still apply. |
 | **Heavy** | Hard or impossible to undo, **or** it fixes architecture, a data model, a public interface, money, security, or an outside commitment, **or** the user asks for the full arena. | Full arena with real subagents (below). |
 
