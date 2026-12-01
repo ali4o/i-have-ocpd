@@ -6,7 +6,8 @@ A Claude skill that makes every work decision deliberate. No choice is made by d
 
 ## How it works
 
-1. **Ask:** short multiple-choice questions until nothing open would change the outcome.
+0. **Weigh:** each decision gets a tier. Light (easy to undo, small effect) is decided inline in one line. Medium gets a simulated arena. Heavy (hard to undo, or architecture, data, interfaces, money, security) gets the full arena.
+1. **Ask:** short multiple-choice questions, at most 2 batches. What is still open becomes a labeled assumption.
 2. **Research:** find the real options. Nothing invented; unknowns are marked "unspecified".
 3. **Frame:** a decision brief with the question, 2 to 4 options, facts, assumptions, constraints, and success criteria.
 4. **Arena:** independent subagents judge the brief.
@@ -46,7 +47,8 @@ The skill turns on by itself during planning, building, design, code, and review
 
 ## Before you use it
 
-- **Cost:** every decision launches 8 subagents (6 Sonnet, 2 Opus). That is slow and uses a lot of tokens on tasks with many decisions.
+- **Cost:** only heavy decisions launch real subagents: 8 calls per decision in the usual case (6 Sonnet, 2 Opus). With every optional step (an added option, a rebuttal round, two send-backs) the worst case is about 35. Light and medium decisions launch none. If a task has more than 5 heavy decisions, the skill asks before running them all.
+- **Decision log:** the skill keeps a log of every decision (default `DECISIONS.md` at the project root, after asking where) and passes it to the voices, so they can check consistency with earlier choices.
 - **Needs a subagent tool:** without one, the skill runs a simulated arena inside a single model and says so. The voices are less independent that way.
 
 ## License
