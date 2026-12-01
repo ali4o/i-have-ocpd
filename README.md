@@ -4,6 +4,8 @@
 
 A Claude skill that makes every work decision deliberate. No choice is made by default, habit, or first idea. Each decision is examined by a panel of inner voices, has a stated reason, and the losing options are listed with why they lost.
 
+> **About the name:** "I have OCPD" is a metaphor. It borrows the OCPD trap (deliberation that never ends and never ships) to describe what the skill guards against. The author does not have OCPD. Obsessive-compulsive personality disorder is a real clinical condition; this skill is not about it and is not meant to make light of it.
+
 ## How it works
 
 0. **Weigh:** each decision gets a tier. Light (easy to undo, small effect) is decided inline in one line. Medium gets a simulated arena. Heavy (hard to undo, or architecture, data, interfaces, money, security) gets the full arena.
